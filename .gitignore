@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build & Packaging Outputs
+dist/
+dist-electron/
+release/
+out/
+*.exe
+*.blockmap
+*.AppImage
+*.dmg
+*.zip
+
+# Logs & Temp Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+*.tmp
+.cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+
+# Local User Data (never commit user reports/snapshots)
+ascend-data.json
+userData/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+coverage/

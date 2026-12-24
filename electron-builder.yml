@@ -1,0 +1,32 @@
+appId: com.ascendlabs.desktop
+productName: ASCEND
+copyright: Copyright © 2026 ASCEND Labs
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asar: true
+asarUnpack:
+  - dist/mediapipe/**/*
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: "ASCEND Setup.exe"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ASCEND
+  deleteAppDataOnUninstall: false
+  artifactName: "ASCEND Setup.exe"
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
