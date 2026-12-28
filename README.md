@@ -8,9 +8,22 @@ All facial tracking, geometric calculations, video frame analysis, and scoring r
 
 ---
 
+## Download for Windows
+
+[![Download ASCEND for Windows](https://img.shields.io/badge/Download-ASCEND%20Setup%20(.exe)-2ea44f?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/sarthakdoes/ASCEND-ai/releases/latest/download/ASCEND-Setup.exe)
+
+**[⬇ Download the latest Windows installer (ASCEND-Setup.exe)](https://github.com/sarthakdoes/ASCEND-ai/releases/latest/download/ASCEND-Setup.exe)**
+
+- **Requirements:** Windows 10 or Windows 11 (x64)
+- **Install:** Run `ASCEND-Setup.exe` and follow the installer. It creates Desktop and Start Menu shortcuts.
+- **All releases:** See the [Releases page](https://github.com/sarthakdoes/ASCEND-ai/releases) for version history and older installers.
+- **Note:** The installer is not code-signed, so Windows SmartScreen may show *"Windows protected your PC"*. Click **More info → Run anyway** to continue.
+
+---
+
 ## Key Features
 
-- **Standalone Windows Desktop App** — Custom frameless window, multi-resolution icon, native open/save dialogs, single-instance lock, keyboard shortcuts (`Ctrl+1`–`Ctrl+7`), and NSIS installer (`ASCEND Setup.exe`).
+- **Standalone Windows Desktop App** — Custom frameless window, multi-resolution icon, native open/save dialogs, single-instance lock, keyboard shortcuts (`Ctrl+1`–`Ctrl+7`), and NSIS installer (`ASCEND-Setup.exe`).
 - **Real-Time Webcam Analysis** — Live 478-point MediaPipe Face Landmarker mesh with GPU (WebGL) acceleration & automatic CPU fallback, Rec.709 lighting diagnostics, head pose (yaw/pitch/roll) gating, framing guides, obstruction/multi-face checks, and smoothed live score updates.
 - **Aspect-Ratio-Corrected Facial Geometry Engine** — Deterministic math covering Symmetry (14 bilateral midline pairs), Facial Thirds (with explicit hairline uncertainty), Facial Fifths, Eye Area (canthal tilt, palpebral fissure W:H, intercanthal spacing, IPD/face width, brow-to-lid gap), Midface (midface ratio, fWHR), Jawline & Chin, Cheekbone Balance, Nose Proportions, and Lips & Philtrum.
 - **Multi-Frame Video & Photo Analyzer** — Native file picker or drag-and-drop for MP4, WebM, MOV videos (samples up to 36 evenly spaced frames, excludes low-quality frames, and aggregates via median statistics) plus JPG, PNG, WebP photos.
@@ -49,7 +62,7 @@ npm run dev
 
 ---
 
-## Building the Windows Installer (`ASCEND Setup.exe`)
+## Building the Windows Installer (`ASCEND-Setup.exe`)
 
 ```powershell
 # Build renderer + Electron main process + NSIS Windows installer
@@ -57,12 +70,23 @@ npm run dist:win
 ```
 
 Output installer location:
-`release/ASCEND Setup.exe`
+`release/ASCEND-Setup.exe`
 
 Unpacked portable directory test build:
 ```powershell
 npm run pack:dir
 ```
+
+### Publishing a new release
+
+Pushing a version tag triggers the **Release Windows Installer** GitHub Actions workflow, which builds `ASCEND-Setup.exe` and attaches it to a GitHub Release:
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+You can also run the workflow manually from the **Actions** tab (`Release Windows Installer` → `Run workflow`); it publishes a release for the version in `package.json`.
 
 ---
 
